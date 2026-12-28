@@ -192,17 +192,20 @@ developer.services = [
     {
         icon: "◈",
         title: "Лендинги",
-        description: "Современные одностраничные сайты с понятной структурой."
+        description: "Современные одностраничные сайты с понятной структурой.",
+        value: "landing"
     },
     {
         icon: "▦",
         title: "Адаптивная вёрстка",
-        description: "Аккуратные интерфейсы для телефона, планшета и компьютера."
+        description: "Аккуратные интерфейсы для телефона, планшета и компьютера.",
+        value: "design"
     },
     {
         icon: "⌘",
         title: "Интерактивность",
-        description: "Кнопки, формы и динамические элементы — скоро на JavaScript."
+        description: "Кнопки, формы и динамические элементы — скоро на JavaScript.",
+        value: "app"
     }
 ];
 
@@ -214,7 +217,8 @@ console.log(developer.services.length);
 developer.services.push({
     icon: "⚙",
     title: "Веб-приложения",
-    description: "Разработка интерактивных веб-приложений."
+    description: "Разработка интерактивных веб-приложений.",
+    value: "app"
 });
 
 // Контейнер услуг
@@ -387,7 +391,18 @@ function createServiceCard(service, index) {
     card.appendChild(titleEl);
     card.appendChild(descEl);
     card.appendChild(arrowEl);
+    
+    const orderBtn = document.createElement("button");
 
+orderBtn.type = "button";
+
+orderBtn.classList.add("order-btn");
+
+orderBtn.textContent = "Заказать";
+
+orderBtn.dataset.service = service.value;
+
+card.appendChild(orderBtn);
     return card;
 }
 
@@ -964,3 +979,241 @@ clearSearch.addEventListener("click", () => {
 
     updateProjects();
 });
+
+// ЛР №13. Получение данных формы
+
+const contactForm = document.querySelector("#contact-form");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+const a = validateName();
+const b = validateEmail();
+const c = validatePhone();
+const d = validateService();
+const e = validateMessage();
+const f = validateAgreement();
+
+console.log("Результаты проверок:", a, b, c, d, e, f);
+
+if (!(a && b && c && d && e && f)) {
+    return;
+}
+
+    const isNameValid = validateName();
+
+    const isEmailValid = validateEmail();
+
+    const isPhoneValid = validatePhone();
+
+    if (!(isNameValid && isEmailValid && isPhoneValid)) {
+        return;
+    }
+
+    const formData = new FormData(contactForm);
+
+    const data = Object.fromEntries(formData);
+
+    console.log("Данные формы:", data);
+});
+
+// Проверка имени
+
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
+
+const nameInput = document.querySelector("#contact-name");
+
+const nameError = document.querySelector("#name-error");
+
+// Задание 9. Проверка Email
+
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const emailInput = document.querySelector("#contact-email");
+
+const emailError = document.querySelector("#email-error");
+
+// Задание 10. Проверка телефона
+
+const phoneRe = /^\+996\d{9}$/;
+
+const phoneInput = document.querySelector("#contact-phone");
+
+const phoneError = document.querySelector("#phone-error");
+
+function showResult(input, error, message) {
+
+    error.textContent = message;
+
+    input.classList.toggle("invalid", message !== "");
+
+    input.classList.toggle("valid", message === "");
+
+    input.setAttribute("aria-invalid", String(message !== ""));
+
+    return message === "";
+}
+
+function validateName() {
+
+    const name = nameInput.value.trim();
+
+    if (name.length < 2 || name.length > 50) {
+
+        return showResult(
+            nameInput,
+            nameError,
+            "Имя должно содержать от 2 до 50 символов"
+        );
+    }
+
+    if (!nameRe.test(name)) {
+
+        return showResult(
+            nameInput,
+            nameError,
+            "Разрешены только буквы, пробел и дефис"
+        );
+    }
+
+    return showResult(nameInput, nameError, "");
+}
+
+function validateEmail() {
+
+    const email = emailInput.value.trim();
+
+    const valid = emailRe.test(email);
+
+    return showResult(
+        emailInput,
+        emailError,
+        valid ? "" : "Введите корректный email"
+    );
+}
+
+function validatePhone() {
+
+    const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");
+
+    const valid = phoneRe.test(phone);
+
+    return showResult(
+        phoneInput,
+        phoneError,
+        valid ? "" : "Введите номер в формате +996 и 9 цифр"
+    );
+}
+
+// Задание 11. Маска телефона
+
+phoneInput.addEventListener("input", () => {
+
+    let digits = phoneInput.value.replace(/\D/g, "");
+
+    if (digits.startsWith("996")) {
+        digits = digits.slice(3);
+    }
+
+    digits = digits.slice(0, 9);
+
+    let result = "";
+
+    if (digits.length > 0) {
+        result = "+996 (" + digits.slice(0, 3);
+    }
+
+    if (digits.length >= 3) {
+        result += ")";
+    }
+
+    if (digits.length > 3) {
+        result += " " + digits.slice(3, 6);
+    }
+
+    if (digits.length > 6) {
+        result += "-" + digits.slice(6, 9);
+    }
+
+    phoneInput.value = result;
+});
+
+// Задание 12. Проверка остальных полей
+
+const serviceSelect = document.querySelector("#service");
+const serviceError = document.querySelector("#service-error");
+
+const messageInput = document.querySelector("#contact-message");
+const messageError = document.querySelector("#message-error");
+
+const agreementInput = document.querySelector("#agreement");
+const agreementError = document.querySelector("#agreement-error");
+
+const messageCount = document.querySelector("#message-count");
+
+function validateService() {
+
+    const service = serviceSelect.value;
+
+    return showResult(
+        serviceSelect,
+        serviceError,
+        service === "" ? "Выберите услугу" : ""
+    );
+}
+
+function validateMessage() {
+
+    const message = messageInput.value.trim();
+
+    if (message.length < 10 || message.length > 500) {
+
+        return showResult(
+            messageInput,
+            messageError,
+            "Сообщение должно содержать от 10 до 500 символов"
+        );
+    }
+
+    return showResult(messageInput, messageError, "");
+}
+
+function validateAgreement() {
+
+    const valid = agreementInput.checked;
+
+    return showResult(
+        agreementInput,
+        agreementError,
+        valid ? "" : "Необходимо согласие с правилами"
+    );
+}
+
+messageInput.addEventListener("input", () => {
+
+    messageCount.textContent = messageInput.value.length;
+
+});
+
+// Задание 14. Связь услуг с формой
+
+const orderButtons = document.querySelectorAll(".order-btn");
+
+for (const button of orderButtons) {
+
+    button.addEventListener("click", () => {
+
+        const service = button.dataset.service;
+
+        serviceSelect.value = service;
+
+        contactForm.scrollIntoView({
+            behavior: "smooth"
+        });
+
+        nameInput.focus({
+            preventScroll: true
+        });
+    });
+}
