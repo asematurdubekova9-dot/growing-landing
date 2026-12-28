@@ -1108,6 +1108,8 @@ function validatePhone() {
 
 // Задание 11. Маска телефона
 
+// Задание 11. Маска телефона
+
 phoneInput.addEventListener("input", () => {
 
     let digits = phoneInput.value.replace(/\D/g, "");
@@ -1118,14 +1120,10 @@ phoneInput.addEventListener("input", () => {
 
     digits = digits.slice(0, 9);
 
-    let result = "";
+    let result = digits.length > 0 ? "+996" : "";
 
     if (digits.length > 0) {
-        result = "+996 (" + digits.slice(0, 3);
-    }
-
-    if (digits.length >= 3) {
-        result += ")";
+        result += " " + digits.slice(0, 3);
     }
 
     if (digits.length > 3) {
@@ -1133,7 +1131,7 @@ phoneInput.addEventListener("input", () => {
     }
 
     if (digits.length > 6) {
-        result += "-" + digits.slice(6, 9);
+        result += " " + digits.slice(6, 9);
     }
 
     phoneInput.value = result;
