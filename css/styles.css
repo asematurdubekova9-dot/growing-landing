@@ -1853,3 +1853,57 @@ body.about-page.dark #projectType {
     color: white;
     border-color: #66518d;
 }
+
+/* Лабораторная №13. Поиск проектов */
+
+.search-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.search-block label {
+    font-weight: 700;
+    color: #202235;
+}
+
+#project-search {
+    flex: 1;
+    min-width: 180px;
+    padding: 14px 18px;
+    border: 1px solid #d9d0ff;
+    border-radius: 12px;
+    font-size: 16px;
+    background: white;
+    color: #202235;
+}
+
+#clear-search {
+    padding: 14px 18px;
+    border: none;
+    border-radius: 12px;
+    background: #7455e8;
+    color: white;
+    cursor: pointer;
+}
+
+#clear-search:hover {
+    background: #5b3ad7;
+}
+
+/* Тёмная тема */
+
+body.dark .search-block label {
+    color: #ffffff;
+}
+
+body.dark #project-search {
+    background: #243754;
+    border-color: #47648f;
+    color: #ffffff;
+}
+
+body.dark #project-search::placeholder {
+    color: #cbd5e1;
+}

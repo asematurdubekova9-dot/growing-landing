@@ -676,6 +676,26 @@ const projects = [
     }
 ];
 
+// Лабораторная №13. Поиск проектов
+
+let query = "";
+
+function searchProjects(projects, query = "") {
+
+    query = query.trim().toLowerCase();
+
+    return projects.filter(project =>
+
+        project.title.toLowerCase().includes(query) ||
+
+        project.description.toLowerCase().includes(query) ||
+
+        project.technologies.some(tech =>
+            tech.toLowerCase().includes(query)
+        )
+    );
+}
+
 function createProjectCard(project) {
 
     const card = document.createElement("article");
@@ -801,6 +821,8 @@ function sortProjects(projects, sortBy = "default") {
 }
 
 const sortSelect = document.querySelector("#sort");
+const showMoreBtn =
+    document.querySelector("#show-more");
 
 let currentCategory = "all";
 let currentTechnology = "all";
@@ -829,24 +851,21 @@ function filterByTechnology(projects, technology = "all") {
 
 function updateProjects() {
 
-    let result =
-        filterProjects(projects, currentCategory);
+    let result = searchProjects(projects, query);
 
-    result =
-        filterByTechnology(
-            result,
-            currentTechnology
-        );
+    result = filterProjects(result, currentCategory);
 
-    result =
-        sortProjects(
-            result,
-            sortSelect.value
-        );
+    result = filterByTechnology(result, currentTechnology);
+
+    result = sortProjects(result, sortSelect.value);
 
     renderProjects(result, limit);
 
     updateCounter(result.length);
+
+    updateShowMoreButton(result);
+
+    updateEmptyState(result);
 }
 
 function updateShowMoreButton(projects) {
@@ -855,6 +874,17 @@ function updateShowMoreButton(projects) {
         showMoreBtn.style.display = "none";
     } else {
         showMoreBtn.style.display = "block";
+    }
+}
+
+function updateEmptyState(projects) {
+
+    const emptyState = document.querySelector("#empty-state");
+
+    if (projects.length === 0) {
+        emptyState.classList.remove("hidden");
+    } else {
+        emptyState.classList.add("hidden");
     }
 }
 
@@ -902,8 +932,7 @@ sortSelect.addEventListener("change", () => {
 
 updateProjects();
 
-const showMoreBtn =
-    document.querySelector("#show-more");
+
 
 showMoreBtn.addEventListener("click", () => {
 
@@ -912,3 +941,26 @@ showMoreBtn.addEventListener("click", () => {
     updateProjects();
 });
 
+const searchInput = document.querySelector("#project-search");
+
+const clearSearch = document.querySelector("#clear-search");
+
+searchInput.addEventListener("input", () => {
+
+    query = searchInput.value;
+
+    limit = 4;
+
+    updateProjects();
+});
+
+clearSearch.addEventListener("click", () => {
+
+    searchInput.value = "";
+
+    query = "";
+
+    limit = 4;
+
+    updateProjects();
+});
