@@ -1205,6 +1205,7 @@ for (const button of orderButtons) {
         const service = button.dataset.service;
 
         serviceSelect.value = service;
+        validateService();
 
         contactForm.scrollIntoView({
             behavior: "smooth"
